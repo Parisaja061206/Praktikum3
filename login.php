@@ -1,34 +1,18 @@
 <?php
-// Inisialisasi variabel untuk menampung pesan error
-$namaErr = $passwordErr = "";
-$nama = $password = "";
+// Logika PHP Sederhana (Tanpa Database)
+$pesan_error = "";
 
-// Cek apakah form telah disubmit menggunakan metode POST [cite: 113, 148]
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    
-    // Fungsi pembersihan data input [cite: 151]
-    function test_input($data) {
-        return htmlspecialchars(stripslashes(trim($data)));
-    }
+    $nama = $_POST['nama'];
+    $password = $_POST['password'];
 
-    // Validasi Nama [cite: 152, 154]
-    if (empty($_POST["name"])) {
-        $namaErr = "Nama harus diisi";
+    // Simulasi pengecekan: Jika nama 'admin' dan password '123'
+    if ($nama == "admin" && $password == "123") {
+        // Jika berhasil, arahkan ke halaman dashboard/tugas nomor 2
+        header("Location: dashboard.php");
+        exit();
     } else {
-        $nama = test_input($_POST["name"]);
-    }
-
-    // Validasi Password [cite: 167, 169]
-    if (empty($_POST["password"])) {
-        $passwordErr = "Password harus diisi";
-    } else {
-        $password = test_input($_POST["password"]);
-    }
-
-    // Jika tidak ada error, simulasi login berhasil [cite: 177]
-    if (empty($namaErr) && empty($passwordErr)) {
-        // Karena belum menggunakan database[cite: 368], kita beri respon sederhana
-        echo "<script>alert('Login Berhasil! Selamat datang, $nama');</script>";
+        $pesan_error = "Nama atau Password salah!";
     }
 }
 ?>
@@ -37,114 +21,153 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kolaborasa - Login</title>
     <style>
-        /* CSS untuk meniru UI pada gambar */
         body {
             margin: 0;
+            padding: 0;
             font-family: Arial, sans-serif;
-            background: url('image_7a7823.jpg') no-repeat center center fixed;
+            background: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80') no-repeat center center fixed;
             background-size: cover;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            flex-direction: column;
             height: 100vh;
         }
-        .navbar {
-            position: absolute;
-            top: 0;
-            width: 100%;
+
+        /* Navbar */
+        nav {
             display: flex;
             justify-content: space-between;
             padding: 20px 50px;
-            box-sizing: border-box;
-            color: #2d3e2d;
+            background: rgba(210, 215, 180, 0.8); /* Warna krem kehijauan */
         }
-        .login-card {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
+
+        .logo { font-weight: bold; color: #2d3e2d; font-size: 24px; }
+        .nav-links a { text-decoration: none; color: #2d3e2d; margin-left: 20px; font-size: 14px; }
+
+        /* Container Login */
+        .login-container {
+            flex: 1;
             display: flex;
-            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            display: flex;
             width: 800px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            height: 450px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
         }
+
+        /* Sisi Kiri (Form) */
         .login-form {
+            flex: 1;
             padding: 40px;
-            width: 50%;
             color: #2d3e2d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
-        .login-image {
-            width: 50%;
-            background: url('forest_path.jpg') center; /* Ganti dengan asset lokal */
-            background-size: cover;
-        }
-        input[type="text"], input[type="password"] {
+
+        .login-form h2 { margin-bottom: 20px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 12px; margin-bottom: 5px; font-weight: bold; }
+        .input-group input {
             width: 100%;
             padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
             border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
         }
+
         .btn-login {
-            background-color: #8da382;
+            background-color: #94a684; /* Warna hijau sage */
             color: white;
             border: none;
             padding: 12px;
-            width: 100%;
             border-radius: 5px;
             cursor: pointer;
+            width: 100%;
+            font-weight: bold;
             margin-top: 10px;
         }
+
         .btn-google {
             background-color: white;
             border: 1px solid #ccc;
             padding: 10px;
-            width: 100%;
             border-radius: 5px;
+            width: 100%;
             margin-top: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
         }
-        .error { color: red; font-size: 0.8em; }
+
+        /* Sisi Kanan (Gambar) */
+        .login-image {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+        }
+
+        .error { color: red; font-size: 12px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
-<div class="navbar">
-    <div style="font-weight: bold; font-size: 24px;">Kolaborasa</div>
-    <div>Login &nbsp; Sign Up</div>
-</div>
-
-<div class="login-card">
-    <div class="login-form">
-        <h2>Welcome Back!</h2>
-        <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
-            <label>Nama</label>
-            <input type="text" name="name" placeholder="Enter your name" value="<?php echo $nama; ?>">
-            <span class="error"><?php echo $namaErr; ?></span>
-            
-            <label>Password</label>
-            <input type="password" name="password" placeholder="Enter your password">
-            <span class="error"><?php echo $passwordErr; ?></span>
-            
-            <div style="margin: 10px 0;">
-                <input type="checkbox" name="remember"> Remember Me
-            </div>
-            
-            <button type="submit" class="btn-login">Login</button>
-            
-            <button type="button" class="btn-google">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="20" style="margin-right:10px;">
-                Sign in with Google
-            </button>
-        </form>
-        <p style="font-size: 0.8em; text-align: center; margin-top: 20px;">
-            Don't have an Account? <a href="register.php" style="color: #2d3e2d; font-weight: bold;">Sign up</a>
-        </p>
+<nav>
+    <div class="logo">Kolaborasa</div>
+    <div class="nav-links">
+        <a href="#">Login</a>
+        <a href="register.php">Sign Up</a>
     </div>
-    <div class="login-image"></div>
+</nav>
+
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-form">
+            <h2>Welcome Back!</h2>
+            
+            <?php if($pesan_error) echo "<p class='error'>$pesan_error</p>"; ?>
+
+            <form action="" method="POST">
+                <div class="input-group">
+                    <label>Nama</label>
+                    <input type="text" name="nama" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div style="font-size: 11px; margin-bottom: 15px;">
+                    <input type="checkbox"> Remember Me
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+                
+                <button type="button" class="btn-google">
+                    <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="15" style="margin-right: 10px;">
+                    Sign in with Google
+                </button>
+
+                <p style="font-size: 12px; text-align: center; margin-top: 15px;">
+                    Don't have an Account? <a href="register.php" style="color: #2d3e2d; font-weight: bold;">Sign up</a>
+                </p>
+            </form>
+        </div>
+        <div class="login-image"></div>
+    </div>
 </div>
 
 </body>
